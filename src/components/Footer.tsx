@@ -9,7 +9,7 @@ export default function Footer() {
 
   // [تعديل 1]: بيانات التواصل الجديدة
   const contactLinks = [
-    { label: "+20 113 079 9219", href: "tel:01004277367" },
+    { label: "01004277367", href: "tel:01004277367" },
     { label: "https://wwwfs-eg.org", href: "https://wwwfs-eg.org" },
     { label: "34 Al Banafseg 7 - Al Sadat Axis, New Cairo", href: "#contact" },
   ];
