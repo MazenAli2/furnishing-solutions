@@ -1,0 +1,200 @@
+@import url('https://fonts.googleapis.com/css2?family=Tajawal:wght@300;400;500;700;800;900&display=swap');
+@import "tailwindcss";
+
+@theme {
+  /* ── Font ── */
+  --font-tajawal: "Tajawal", sans-serif;
+
+  /* ── Brand palette (Navy) ── */
+  --color-brand-50: #eef2f8;
+  --color-brand-100: #dce5f1;
+  --color-brand-200: #b9cae3;
+  --color-brand-300: #96af34;
+  /* fallback */
+  --color-brand-400: #1a2f4d;
+  --color-brand-500: #0c1b33;
+  /* Main Navy */
+  --color-brand-600: #0a172b;
+  --color-brand-700: #081222;
+  --color-brand-800: #060e1a;
+  --color-brand-900: #040a12;
+  --color-brand-950: #020509;
+
+  /* ── Secondary palette (Orange) ── */
+  --color-orange-400: #ff9a60;
+  --color-orange-500: #ff7c30;
+  /* Main Orange */
+  --color-orange-600: #e6621a;
+
+  /* ── Aliases for easier transition ── */
+  --color-primary: var(--color-brand-500);
+  --color-secondary: var(--color-orange-500);
+
+  /* ── Dark backgrounds ── */
+  --color-dark-800: #050b16;
+  --color-dark-900: #02050a;
+
+  /* ── Animations ── */
+  --animate-marquee: marquee 30s linear infinite;
+  --animate-float: float 6s ease-in-out infinite;
+
+  /* ── Keyframes ── */
+  @keyframes marquee {
+    0% {
+      transform: translateX(0%);
+    }
+
+    100% {
+      transform: translateX(-50%);
+    }
+  }
+
+  @keyframes float {
+
+    0%,
+    100% {
+      transform: translateY(0px);
+    }
+
+    50% {
+      transform: translateY(-20px);
+    }
+  }
+
+  @keyframes slideDown {
+    from {
+      height: 0;
+      opacity: 0;
+    }
+
+    to {
+      height: var(--radix-accordion-content-height);
+      opacity: 1;
+    }
+  }
+
+  @keyframes slideUp {
+    from {
+      height: var(--radix-accordion-content-height);
+      opacity: 1;
+    }
+
+    to {
+      height: 0;
+      opacity: 0;
+    }
+  }
+}
+
+/* ── Base styles ── */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  direction: rtl;
+  scroll-behavior: smooth;
+}
+
+body {
+  font-family: var(--font-tajawal);
+  background-color: var(--color-dark-900);
+  color: #f1f5f9;
+  overflow-x: hidden;
+  -webkit-font-smoothing: antialiased;
+}
+
+/* ── Custom Scrollbar ── */
+::-webkit-scrollbar {
+  width: 6px;
+}
+
+::-webkit-scrollbar-track {
+  background: var(--color-dark-900);
+}
+
+::-webkit-scrollbar-thumb {
+  background: linear-gradient(180deg, var(--color-brand-500), var(--color-orange-500));
+  border-radius: 10px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: linear-gradient(180deg, var(--color-brand-600), var(--color-orange-600));
+}
+
+/* ── Selection ── */
+::selection {
+  background: rgba(255, 124, 48, .3);
+  color: #ffffff;
+}
+
+/* ── Focus ── */
+:focus-visible {
+  outline: 2px solid var(--color-orange-500);
+  outline-offset: 2px;
+}
+
+/* ─────────────────────────────
+   Utility classes
+───────────────────────────── */
+.gradient-text {
+  background: linear-gradient(135deg, var(--color-brand-100) 0%, var(--color-orange-500) 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+.gradient-text-orange {
+  background: linear-gradient(135deg, var(--color-orange-400) 0%, var(--color-orange-600) 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+.glass-card {
+  background: rgba(12, 27, 51, 0.4);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  border: 1px solid rgba(255, 124, 48, 0.1);
+}
+
+.glass-card-orange {
+  background: rgba(255, 124, 48, 0.05);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  border: 1px solid rgba(255, 124, 48, 0.2);
+}
+
+.section-padding {
+  padding-block: 5rem;
+}
+
+@media (min-width: 1024px) {
+  .section-padding {
+    padding-block: 7rem;
+  }
+}
+
+.noise-overlay::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)' opacity='0.03'/%3E%3C/svg%3E");
+  pointer-events: none;
+  z-index: 0;
+}
+
+/* Radix accordion animations */
+[data-state="open"]>[data-radix-accordion-content] {
+  animation: slideDown .3s ease;
+}
+
+[data-state="closed"]>[data-radix-accordion-content] {
+  animation: slideUp .3s ease;
+}
+
+[data-radix-accordion-content] {
+  overflow: hidden;
+}
