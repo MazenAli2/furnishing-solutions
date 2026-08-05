@@ -1,8 +1,6 @@
-import type { NextConfig } from "next";
+/** @type {import('next.config.js')} */
+const nextConfig = {
+  // سيب الكอนفج فاضي هنا لو مش محتاج إعدادات إضافية، أو امسح سطر experimental.appDir تماماً
+}
 
-const nextConfig: NextConfig = {
-  /* config options here */
-};
-
-
-export default nextConfig;
+module.exports = nextConfig
